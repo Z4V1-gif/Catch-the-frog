@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fang den Frosch</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+      }
+
+      h1 {
+        margin-top: 30px;
+      }
+
+      p {
+        font-size: 24px;
+        margin: 10px;
+      }
+
+      button {
+        margin-top: 20px;
+        font-size: 16px;
+        padding: 10px 20px;
+      }
+      .hole {
+        width: 100px;
+        height: 100px;
+        border: 2px solid black;
+        font-size: 40px;
+        line-height: 100px;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      #Spielfeld {
+        display: grid;
+        grid-template-columns: 100px 100px 100px;
+        justify-content: center;
+        margin-top: 20px;
+        gap: 10px;
+      }
+
+      #endmessage {
+        margin-top: 20px;
+        font-size: 20px;
+        color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Fang den Frosch 🐸 !!</h1>
+    <p id="score">Punkte: 0</p>
+    <p id="timer">Zeit: 30s</p>
+
+    <div id="Spielfeld">
+      <div class="hole" id="hole0" onclick="hit(0)"></div>
+      <div class="hole" id="hole1" onclick="hit(1)"></div>
+      <div class="hole" id="hole2" onclick="hit(2)"></div>
+      <div class="hole" id="hole3" onclick="hit(3)"></div>
+      <div class="hole" id="hole4" onclick="hit(4)"></div>
+      <div class="hole" id="hole5" onclick="hit(5)"></div>
+      <div class="hole" id="hole6" onclick="hit(6)"></div>
+      <div class="hole" id="hole7" onclick="hit(7)"></div>
+      <div class="hole" id="hole8" onclick="hit(8)"></div>
+    </div>
+
+    <div id="endmessage"></div>
+
+    <button onclick="startGame()">Spiel beginnen</button>
+
+    <script>
+      let currentFrog = -1;
+      let score = 0;
+      let timeLeft = 30;
+      let frogInterval;
+      let timerInterval;
+
+      function startGame() {
+        score = 0;
+        timeLeft = 30;
+        currentFrog = -1;
+
+        document.getElementById("score").textContent = "Punkte: 0";
+        document.getElementById("timer").textContent =
+          "Zeit: " + timeLeft + "s";
+        document.getElementById("endmessage").textContent = "";
+        frogInterval = setInterval(showFrog, 500);
+        timerInterval = setInterval(updateTimer, 1000);
+      }
+
+      function showFrog() {
+        if (currentFrog !== -1) {
+          document.getElementById("hole" + currentFrog).textContent = "";
+        }
+
+        currentFrog = Math.floor(Math.random() * 9);
+        document.getElementById("hole" + currentFrog).textContent = "🐸";
+      }
+
+      function hit(index) {
+        if (index === currentFrog) {
+          score = score + 1;
+          document.getElementById("hole" + currentFrog).textContent = "";
+          document.getElementById("score").textContent = "Punkte: " + score;
+          currentFrog = -1;
+        }
+      }
+
+      function updateTimer() {
+        timeLeft = timeLeft - 1;
+        document.getElementById("timer").textContent =
+          "Zeit: " + timeLeft + "s";
+        if (timeLeft <= 0) {
+          clearInterval(frogInterval);
+          clearInterval(timerInterval);
+
+          document.getElementById("hole" + currentFrog).textContent = "";
+          currentFrog = -1;
+
+          document.getElementById("endmessage").textContent =
+            "Dein Highscore: " + score + " Punkte !!";
+        }
+      }
+    </script>
+  </body>
+</html>
